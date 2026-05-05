@@ -34,7 +34,7 @@ jobs:
     name: CD - Deploy no Github pages
     needs: ci
     if: github.ref == 'refs/heads/main'
-    runs: ubuntu-latest
+    runs-on: ubuntu-latest
 
     environment: 
       name: github-pages
