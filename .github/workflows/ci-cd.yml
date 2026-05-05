@@ -30,29 +30,29 @@ jobs:
       - name: Validar sintaxe do HTML 
         run: htmlhint index.html 
 
-cd: 
-  name: CD - Deploy no Github pages
-  needs: ci
-  if: github.ref == 'refs/heads/main'
-  runs: ubuntu-latest
+  cd: 
+    name: CD - Deploy no Github pages
+    needs: ci
+    if: github.ref == 'refs/heads/main'
+    runs: ubuntu-latest
 
-  environment: 
-    name: github-pages
-    url: ${{ steps.deployment.outputs.page_url }}
+    environment: 
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
-  steps: 
-    - name: Checkout do Código
-      uses: actions/checkout@v4
+    steps: 
+      - name: Checkout do Código
+        uses: actions/checkout@v4
 
-    - name: Configurar Github pages
-      uses: actions/configure-pages@v4
+      - name: Configurar Github pages
+        uses: actions/configure-pages@v4
 
-    - name: Empacotar artefato
-      uses: actions/upload-pages-artifact@v3
-      with:
-        path: '.'
+      - name: Empacotar artefato
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
 
-    - name: Publicar no Github Pages 
-      id: deployment
-      uses: actions/deploy-pages@v4      
+      - name: Publicar no Github Pages 
+        id: deployment
+        uses: actions/deploy-pages@v4      
 
